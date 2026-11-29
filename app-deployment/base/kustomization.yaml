@@ -13,3 +13,8 @@ commonAnnotations:
 
 namePrefix: smolit-hello-
 nameSuffix: -v2
+# Fester Tag statt latest. Release: newTag erhöhen, committen, dann denselben
+# Tag setzen und pushen. Die Pipeline bricht ab, wenn beide nicht passen.
+images:
+  - name: smolit/smolit-hello
+    newTag: "1.0.4"

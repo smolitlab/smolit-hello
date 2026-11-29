@@ -80,6 +80,16 @@ jobs:
           k8s-url: ${{ secrets.KUBERNETES_URL }}
           k8s-secret: ${{ secrets.KUBERNETES_SECRET }}
 
+      # Der Tag steht fest in app-deployment/base/kustomization.yaml. Bei einem
+      # Release-Tag muss er dazu passen, sonst liefe weiter die alte Version.
+      - name: Check the image tag in kustomization.yaml
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          kubectl kustomize app-deployment/overlays/dev | grep -q "image: smolit/smolit-hello:${VERSION}$" \
+            || { echo "::error::newTag in app-deployment/base/kustomization.yaml ist nicht ${VERSION}"; exit 1; }
+
       - name: Deploy to the Kubernetes cluster
         run: |
           kubectl apply -k app-deployment/overlays/dev
