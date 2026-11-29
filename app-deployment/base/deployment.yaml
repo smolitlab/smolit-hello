@@ -14,10 +14,11 @@ spec:
     spec:
       containers:
       - name: hello
-        image: smolit/smolit-hello:latest
+        # Der Tag kommt aus images: in kustomization.yaml
+        image: smolit/smolit-hello
         ports:
           - containerPort: 5001
-        imagePullPolicy: Always
+        imagePullPolicy: IfNotPresent
         resources:
           limits:
             cpu: 100m
