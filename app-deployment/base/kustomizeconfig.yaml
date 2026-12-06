@@ -1,0 +1,8 @@
+# Kustomize kennt HTTPRoutes nicht: ohne diese Regel bekaeme backendRefs
+# nicht den namePrefix/nameSuffix und zeigte auf einen Service "svc", den es
+# nicht gibt.
+nameReference:
+- kind: Service
+  fieldSpecs:
+  - kind: HTTPRoute
+    path: spec/rules/backendRefs/name

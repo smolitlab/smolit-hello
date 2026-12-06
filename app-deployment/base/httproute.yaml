@@ -1,0 +1,47 @@
+# Ersetzt den Ingress (06.12.2026). Haengt sich an den Gateway
+# traefik/homelab-gateway aus smolitlab-k8s (Profil homelab-gateway).
+# Dort stehen der Listener https-webapp mit dem Zertifikat webapp-tls und der
+# Listener http. Der Namespace dev muss das Label
+# gateway.smolit.de/homelab: "true" tragen, das setzt die Plattform.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: route
+spec:
+  parentRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: homelab-gateway
+    namespace: traefik
+    sectionName: https-webapp
+  hostnames:
+  - webapp.home.smolit.de
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /
+    backendRefs:
+    - name: svc
+      port: 80
+---
+# HTTP leitet dauerhaft auf HTTPS weiter.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: redirect
+spec:
+  parentRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: homelab-gateway
+    namespace: traefik
+    sectionName: http
+  hostnames:
+  - webapp.home.smolit.de
+  rules:
+  - filters:
+    - type: RequestRedirect
+      requestRedirect:
+        scheme: https
+        statusCode: 301
