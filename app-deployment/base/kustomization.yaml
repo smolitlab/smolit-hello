@@ -1,7 +1,12 @@
 resources:
   - deployment.yaml
   - service.yaml
-  - ingress.yaml
+  # Ingress durch HTTPRoute ersetzt (06.12.2026). apply loescht nichts: den
+  # Ingress im Cluster einmal von Hand entfernen, sobald die Route laeuft.
+  - httproute.yaml
+
+configurations:
+  - kustomizeconfig.yaml
 
 commonLabels:
   app: smolit-hello-v2
