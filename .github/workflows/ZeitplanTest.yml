@@ -1,0 +1,17 @@
+# Test vom 07.12.2026: Startet GitHub in dieser Organisation Workflows nach Zeitplan?
+# Hintergrund: Renovate.yml in smolitlab-k8s wurde nie nach Zeitplan gestartet.
+# Wird nach dem Test wieder entfernt.
+name: Zeitplan-Test
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Ausgelöst durch ${{ github.event_name }} um $(date -u +%H:%M:%S) UTC"
